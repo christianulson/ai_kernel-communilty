@@ -9,6 +9,7 @@ $distTarget = Join-Path $PSScriptRoot '../dist'
 if (Test-Path (Join-Path $rootWebapp 'apps/kernel-ui/package.json')) {
     Push-Location $rootWebapp
     try {
+        $env:VITE_SKIP_FEDERATION = 'true'
         yarn nx run @krnl-ai/kernel-ui:build
         if ($LASTEXITCODE -ne 0) { throw "nx build failed with exit code $LASTEXITCODE" }
     }
