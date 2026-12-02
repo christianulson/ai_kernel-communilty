@@ -1,8 +1,8 @@
 # Krnl-AI Community
 
-**Krnl-AI** is an open-source cognitive engine for building intelligent agents with
-memory, safety, metacognition, and self-evolution capabilities. It implements a
-full AGI→ASI architecture with **39+ modules**, **3912+ tests**, and **zero stubs**.
+**Krnl-AI Community** provides the open-source clients, extensions, CLI, desktop app, sidecar,
+and SDKs for **Krnl-AI**, a modular cognitive runtime with deterministic policy safety,
+confidence calibration, metacognitive monitoring, and persistence.
 
 ---
 
@@ -22,36 +22,28 @@ full AGI→ASI architecture with **39+ modules**, **3912+ tests**, and **zero st
 └──────────┘  └──────────┘  └───────────────┘  └──────────┘  └──────────┘
 ```
 
-### Cognitive Cycle (18 Steps)
+### Runtime Cognitive & Metacognition Separation
 
-```
-AutonomousGoal → Planning → LatentPlanning → MetaCognition → InnerSpeech
-→ OutcomeMeasurement → Consciousness → Learning → ActiveInference
-→ ToolCreation → MetaLearning → OnlineLearner → Multimodal
-→ EmergentBehavior → SelfHealing → TransferLearning → SkillComposition
-→ CognitiveBootstrap
-```
+In the Krnl-AI core runtime:
+- `MetaCognitionStepHandler` (`CognitiveStepKind.MetaCognition`) and `MetaLearningStepHandler` (`CognitiveStepKind.Learning`) run as distinct steps.
+- `MetaCognitiveAssessmentService` executes fault-isolated assessors, calibrates confidence (`WeightedConfidenceAggregator`, `MetacognitionCalibrator`), enforces help-seeking thresholds, and persists tenant-isolated reflection reports (`MetacognitiveReflectionEngine` via `IMetacognitionStateStore`).
+- Shared contracts (`CanonicalMetacognitiveConcern`, `NormalizedRiskScore`) align Kernel assessment state with read-only Gateway advisory checks (`MetacognitionAdvisor`).
 
 ---
 
-## ASI-Level Capabilities
+## Core Capabilities Overview
 
 | Capability | Module | Description |
 |---|---|---|
-| **Probabilistic Inference** | `ProbabilisticInferenceEngine` | 7 syllogistic rules (deduction, induction, abduction, comparison, analogy, exemplification, resolution) with uncertain truth values |
-| **Self-Awareness** | `RecursiveSelfAwarenessEngine` | Recursive self-modeling to depth 10 with fixed-point convergence |
-| **Theory of Mind** | `TheoryOfMindEngine` | Belief modeling of other agents, deception detection |
-| **Swarm Intelligence** | `SwarmIntelligence` | Multi-agent coordination, emergent specialization, collective intelligence |
-| **Cross-Generational Learning** | `CrossGenerationalLearning` | Knowledge transfer between generations, cultural evolution |
-| **Self-Evolution** | `SelfEvolutionPipeline` | Creates GitHub Issues → PRs → merge → hot-reload |
-| **Runtime Hot-Reload** | `RuntimeSelfModification` | Compile and load modules at runtime without restart |
-| **Paradigm Discovery** | `ParadigmDiscoveryEngine` | Detects diminishing returns, plateau, saturation, generates architecture hypotheses |
-| **A/B Testing** | `ABTestEngine` | Statistical significance testing (z-test, p-value) for experiment evaluation |
-| **Self-Preservation** | `SelfPreservationDrive` | Proactive health monitoring, resource reservation, graceful degradation |
-| **Resource Economy** | `DynamicComputeAllocator` | ROI-based budget allocation across cognitive modules |
-| **Distributed Consensus** | `DistributedConsensus` | Voting-based agreement across multi-agent collectives |
-| **Emergent Communication** | `EmergentCommunication` | Protocol creation, semantic density, protocol evolution |
-| **Federated Learning** | `FederatedLearningService` | Weighted aggregation, peer profiles, distributed world models |
+| **Probabilistic Inference** | `ProbabilisticInferenceEngine` | Syllogistic inference rules with uncertain truth values and epistemic coherence checks |
+| **Diagnostics Self-Modeling** | `RecursiveSelfAwarenessEngine` | Standalone diagnostic service (`IRecursiveSelfAwarenessEngine`, `MaxDepth = 10`) grounded in live `IAgiHealthMonitor` and `ISelfDiagnosticsEngine` telemetry (not wired into `MetaCognitionStepHandler`; makes no phenomenal consciousness claim) |
+| **Metamemory & Calibration** | `MetamemoryMonitor` / `MetacognitionCalibrator` | Confidence calibration, ECE/Brier drift tracking, and `/agi/metacognition` observability |
+| **Strategy Selection** | `CognitiveStrategySelector` | Active runtime strategy selector updated from verified execution outcomes |
+| **Theory of Mind** | `TheoryOfMindEngine` | Belief modeling of other agents |
+| **Swarm & Multi-Agent** | `MultiAgent` / `Distributed` | Multi-agent coordination and consensus primitives |
+| **Self-Evolution Gate** | `SelfEvolutionSafetyGate` | Safety-gated code improvement and sandbox validation pipeline |
+| **A/B & Eval Experiments** | `ABTestEngine` | Statistical evaluation and policy experiment scoring |
+| **Guardrails & Safety** | `SafetyChecker` / `MetaCritic` | Deterministic policy checks and stop-reason enforcement |
 
 ---
 
@@ -122,40 +114,41 @@ Grafana, Loki, Tempo, Jaeger, and Pyroscope.
 ## Quick Start
 
 ```bash
-# Development (InMemory, no external dependencies)
-dotnet run --project src/KrnlAI.Api
-
-# Docker (Full stack with MySQL + Redis + Monitoring)
-docker compose up -d mysql redis
-dotnet run --project src/KrnlAI.Api --launch-profile Docker
+# Run Sidecar / CLI in Community workspace
+dotnet run --project src/KrnlAI.Sidecar
 
 # Sample console app
-dotnet run --project samples/getting-started
+dotnet run --project samples/hello-agent/KrnlAI.Sample.HelloAgent
 ```
 
 ---
 
-## Project Structure
+## Community Project Structure
 
 ```
 src/
-├── KrnlAI.Api/                 # REST API (53 controllers)
-├── KrnlAI.Core/                # Core cognitive engine (39+ modules)
-├── KrnlAI.Cognition/           # Cognitive cycle pipeline (18 step handlers)
-├── KrnlAI.Contracts/           # Shared contracts
-├── KrnlAI.Infrastructure/      # Persistence, sandbox, P2P, caching
-├── LLMGateway.Core/            # LLM integration hub
-├── LLMGateway.Api/             # LLM gateway API
-└── P2P.Api/                    # P2P distributed computing
+├── KrnlAI.Cli/                          # CLI tool (System.CommandLine)
+├── KrnlAI.Desktop.App/                  # Desktop UI application
+├── KrnlAI.Desktop.Core/                 # Desktop domain abstractions
+├── KrnlAI.Desktop.Infrastructure/       # Desktop client/persistence adapters
+├── KrnlAI.Sidecar/                      # Embedded community runtime sidecar
+├── KrnlAI.VisualStudio/                 # Visual Studio classic extension
+├── KrnlAI.VisualStudio.Extensibility/   # Visual Studio Extensibility integration
+└── KrnlAI.VisualStudio.Extensibility.Core/
 
 tests/
-├── KrnlAI.Core.Tests/          # Core unit tests (1133+)
-├── KrnlAI.Cognition.Tests/     # Cognition tests (354+)
-├── KrnlAI.Tests/               # Integration tests (2871+)
-└── LLMGateway.Core.Tests/      # Gateway tests
+├── KrnlAI.Cli.Tests/
+├── KrnlAI.Community.Tests/
+├── KrnlAI.Desktop.Tests/
+├── KrnlAI.Sidecar.Tests/
+├── KrnlAI.VisualStudio.Extensibility.Tests/
+├── KrnlAI.VisualStudio.Tests/
+└── KrnlAISdk.Tests/
 
 samples/
-└── getting-started/             # Console app demonstrating cognitive engine
+├── hello-agent/
+├── custom-tool/
+└── safety-config/
 ```
 
 ---
@@ -174,15 +167,13 @@ samples/
 
 ## Testing
 
-| Metric | Count |
-|---|---|
-| Unit tests | 1,487 |
-| Integration tests | 2,871 |
-| Test projects | 27 |
-| **Total** | **4,358+** |
-| Code coverage | `make coverage` |
-| Mutation testing | `make stryker` |
-| Load testing | `make k6-gate` |
+Run tests via the built xUnit test executables or `dotnet test` inside the root/Community workspace:
+
+```bash
+dotnet build KrnlAICommunity.slnx -c Release
+```
+
+- Community test projects: `tests/KrnlAI.Cli.Tests`, `tests/KrnlAI.Community.Tests`, `tests/KrnlAI.Desktop.Tests`, `tests/KrnlAI.Sidecar.Tests`, `tests/KrnlAI.VisualStudio.Tests`, `tests/KrnlAI.VisualStudio.Extensibility.Tests`, `tests/KrnlAISdk.Tests`
 
 ---
 
@@ -204,10 +195,11 @@ export Cohere__ApiKey="your-api-key"
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [API Reference](docs/api/INDEX.md)
-- [Getting Started](examples/cognitive-cycle.md)
-- [Sample App](samples/getting-started/README.md)
+- [Architecture](docs/architecture.md)
+- [Quickstart](docs/quickstart.md)
+- [Hello Agent Sample](samples/hello-agent/README.md)
+- [Custom Tool Sample](samples/custom-tool/README.md)
+- [Safety Config Sample](samples/safety-config/README.md)
 
 ---
 
