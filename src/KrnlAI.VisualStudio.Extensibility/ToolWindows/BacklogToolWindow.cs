@@ -14,7 +14,7 @@ public sealed class BacklogToolWindow : ToolWindow
     public BacklogToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Backlog";
+        Title = "%BacklogToolWindowTitle%";
         _content = new BacklogToolWindowContent();
     }
 

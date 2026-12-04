@@ -14,7 +14,7 @@ public sealed class DebugToolWindow : ToolWindow
     public DebugToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Debug";
+        Title = "%DebugToolWindowTitle%";
         _content = new DebugToolWindowContent();
     }
 

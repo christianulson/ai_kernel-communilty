@@ -17,7 +17,7 @@ public sealed class DashboardToolWindow : ToolWindow
     public DashboardToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Dashboard";
+        Title = "%DashboardToolWindowTitle%";
         _kernel = new KernelClientService(new HttpClient(), maxRetries: 1);
         var model = new DashboardModel();
         var dataContext = new DashboardDataContext(model, _kernel);

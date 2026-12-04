@@ -14,7 +14,7 @@ public sealed class EpisodesToolWindow : ToolWindow
     public EpisodesToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Episodes";
+        Title = "%EpisodesToolWindowTitle%";
         _content = new EpisodesToolWindowContent();
     }
 

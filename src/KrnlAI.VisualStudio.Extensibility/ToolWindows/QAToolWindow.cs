@@ -14,7 +14,7 @@ public sealed class QAToolWindow : ToolWindow
     public QAToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI QA";
+        Title = "%QAToolWindowTitle%";
         _content = new QAToolWindowContent();
     }
 

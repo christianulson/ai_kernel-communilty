@@ -14,7 +14,7 @@ public sealed class KanbanToolWindow : ToolWindow
     public KanbanToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Kanban";
+        Title = "%KanbanToolWindowTitle%";
         _content = new KanbanToolWindowContent();
     }
 

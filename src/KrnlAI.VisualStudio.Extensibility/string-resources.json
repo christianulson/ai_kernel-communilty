@@ -18,5 +18,13 @@
   "OpenEpisodesCommandDisplayName": "Open Krnl-AI Episodes",
   "OpenEpisodesCommandTooltip": "Opens the Krnl-AI episodes tool window",
   "OpenDebugCommandDisplayName": "Open Krnl-AI Debug",
-  "OpenDebugCommandTooltip": "Opens the Krnl-AI debug tool window"
+  "OpenDebugCommandTooltip": "Opens the Krnl-AI debug tool window",
+  "BacklogToolWindowTitle": "Krnl-AI Backlog",
+  "ChatToolWindowTitle": "Krnl-AI Chat",
+  "DashboardToolWindowTitle": "Krnl-AI Dashboard",
+  "DebugToolWindowTitle": "Krnl-AI Debug",
+  "EpisodesToolWindowTitle": "Krnl-AI Episodes",
+  "KanbanToolWindowTitle": "Krnl-AI Kanban",
+  "PoliciesToolWindowTitle": "Krnl-AI Policies",
+  "QAToolWindowTitle": "Krnl-AI QA"
 }

@@ -19,7 +19,7 @@ public sealed class ChatToolWindow : ToolWindow
     public ChatToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Chat";
+        Title = "%ChatToolWindowTitle%";
         _settings = KernelSettings.Load();
         _kernel = new KernelClientService(new HttpClient(), maxRetries: 2);
         _sink = new KernelMessageSink(_kernel);

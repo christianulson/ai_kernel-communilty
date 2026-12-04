@@ -14,7 +14,7 @@ public sealed class PoliciesToolWindow : ToolWindow
     public PoliciesToolWindow(VisualStudioExtensibility extensibility)
         : base(extensibility)
     {
-        Title = "Krnl-AI Policies";
+        Title = "%PoliciesToolWindowTitle%";
         _content = new PoliciesToolWindowContent();
     }
 
