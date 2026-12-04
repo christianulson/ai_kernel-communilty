@@ -7,7 +7,7 @@ namespace KrnlAI.VisualStudio.Extensibility.Core.Services.Settings;
 
 /// <summary>
 /// Persistent <see cref="ISettingsStore"/> backed by a JSON file.
-/// Defaults to <c>%LocalAppData%/KrnlAI/settings.json</c>.
+/// Defaults to <c>%LocalAppData%/KrnlAI.Desktop/vsix-settings.json</c>.
 /// </summary>
 public sealed class JsonSettingsStore : ISettingsStore
 {
@@ -19,13 +19,16 @@ public sealed class JsonSettingsStore : ISettingsStore
         WriteIndented = true
     };
 
+    /// <summary>Default settings file path used when no explicit path is provided.</summary>
+    public static string DefaultFilePath { get; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "KrnlAI.Desktop",
+        "vsix-settings.json");
+
     /// <summary>Creates a new instance, loading existing values from disk.</summary>
     public JsonSettingsStore(string? filePath = null, ILogger<JsonSettingsStore>? logger = null)
     {
-        _filePath = filePath ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "KrnlAI",
-            "settings.json");
+        _filePath = filePath ?? DefaultFilePath;
         _logger = logger ?? NullLogger<JsonSettingsStore>.Instance;
         Load();
     }

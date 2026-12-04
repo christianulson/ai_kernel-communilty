@@ -12,6 +12,7 @@ public sealed class ChatToolWindow : ToolWindow
 {
     private readonly KernelClientService _kernel;
     private readonly KernelMessageSink _sink;
+    private readonly SettingsService _settings;
     private readonly ChatToolWindowContent _content;
 
     /// <summary>Creates a new instance.</summary>
@@ -19,6 +20,7 @@ public sealed class ChatToolWindow : ToolWindow
         : base(extensibility)
     {
         Title = "Krnl-AI Chat";
+        _settings = KernelSettings.Load();
         _kernel = new KernelClientService(new HttpClient(), maxRetries: 2);
         _sink = new KernelMessageSink(_kernel);
         var session = new ChatSession(_sink);
@@ -39,7 +41,7 @@ public sealed class ChatToolWindow : ToolWindow
     /// <inheritdoc/>
     public override async Task InitializeAsync(CancellationToken cancellationToken)
     {
-        var endpoint = KernelEndpointResolver.Resolve(KernelRuntimeMode.LocalApi, null, 5001);
+        var endpoint = KernelSettings.ResolveEndpoint(_settings);
         await _kernel.ConnectAsync(endpoint, cancellationToken);
     }
 

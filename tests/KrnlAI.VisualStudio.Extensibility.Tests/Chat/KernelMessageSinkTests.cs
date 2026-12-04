@@ -54,7 +54,7 @@ public sealed class KernelMessageSinkTests
     }
 
     [Fact]
-    public async Task SendAsync_Disconnected_ShouldNotRunAgentOrRaise()
+    public async Task SendAsync_Disconnected_ShouldRaiseLocalAssistantFallback()
     {
         var kernel = new FakeKernel { State = ConnectionState.Disconnected };
         var sink = new KernelMessageSink(kernel);
@@ -64,17 +64,24 @@ public sealed class KernelMessageSinkTests
         await sink.SendAsync("hello", CancellationToken.None);
 
         kernel.Goals.Should().BeEmpty();
-        received.Should().BeNull();
+        received.Should().NotBeNull();
+        received!.Author.Should().Be("assistant");
+        received.Text.Should().NotBeNullOrWhiteSpace();
     }
 
     [Fact]
-    public async Task SendAsync_KernelThrows_ShouldNotPropagate()
+    public async Task SendAsync_KernelThrows_ShouldRaiseLocalAssistantFallbackAndNotPropagate()
     {
         var kernel = new FakeKernel { ThrowOnRun = true };
         var sink = new KernelMessageSink(kernel);
+        Core.Chat.ChatMessage? received = null;
+        sink.AssistantMessageReceived += m => received = m;
 
         var act = async () => await sink.SendAsync("hello", CancellationToken.None);
 
         await act.Should().NotThrowAsync();
+        received.Should().NotBeNull();
+        received!.Author.Should().Be("assistant");
+        received.Text.Should().NotBeNullOrWhiteSpace();
     }
 }
