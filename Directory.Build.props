@@ -11,6 +11,7 @@
     <NoWarn>$(NoWarn);CS1591;CS0436</NoWarn>
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>direct</NuGetAuditMode>
+    <CreateHardLinksForCopyLocalIfPossible>true</CreateHardLinksForCopyLocalIfPossible>
 
     <!-- Versão dos pacotes NuGet privados (fallback para standalone) -->
     <PrivatePackagesVersion Condition="'$(PrivatePackagesVersion)' == ''">1.0.0</PrivatePackagesVersion>
