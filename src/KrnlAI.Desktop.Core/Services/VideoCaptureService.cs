@@ -9,6 +9,7 @@ namespace KrnlAI.Desktop.Core.Services;
 
 public class VideoCaptureService(ILogger<VideoCaptureService> logger) : IVideoCapture
 {
+    private const string DisableDeviceProbingEnvironmentVariable = "KRNL_DESKTOP_DISABLE_DEVICE_PROBING";
     private VideoCapture? _capture;
     private bool _isCapturing;
     private string? _selectedDeviceId;
@@ -128,6 +129,14 @@ public class VideoCaptureService(ILogger<VideoCaptureService> logger) : IVideoCa
 
     public IReadOnlyList<MediaDevice> GetAvailableDevices()
     {
+        if (string.Equals(
+                Environment.GetEnvironmentVariable(DisableDeviceProbingEnvironmentVariable),
+                "1",
+                StringComparison.Ordinal))
+        {
+            return [new MediaDevice("0", "Default Camera", MediaDeviceType.VideoInput)];
+        }
+
         var devices = new List<MediaDevice>();
 
         // Test up to 20 camera indices to support systems with many cameras

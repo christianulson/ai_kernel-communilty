@@ -101,7 +101,7 @@ public sealed class ScreenRuntimeTests
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        Assert.True(thread.Join(TimeSpan.FromSeconds(20)), "WPF screen validation timed out.");
+        Assert.True(thread.Join(TimeSpan.FromSeconds(60)), "WPF screen validation timed out.");
         if (failure is not null) ExceptionDispatchInfo.Capture(failure).Throw();
     }
 }

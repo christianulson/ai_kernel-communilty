@@ -10,6 +10,7 @@ using Xunit;
 
 namespace KrnlAI.Desktop.Tests.Converters;
 
+[Collection("WPF screens")]
 public sealed class LocExtensionTests
 {
     private sealed class FakeLocalizationService(Dictionary<string, string> strings) : ILocalizationService

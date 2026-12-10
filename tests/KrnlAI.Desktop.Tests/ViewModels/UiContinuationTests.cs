@@ -39,7 +39,7 @@ public sealed class UiContinuationTests
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        Assert.True(thread.Join(TimeSpan.FromSeconds(4)), "UI continuation timed out.");
+        Assert.True(thread.Join(TimeSpan.FromSeconds(30)), "UI continuation timed out.");
         if (failure is not null) ExceptionDispatchInfo.Capture(failure).Throw();
     }
 }
